@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <title>FinishWire · Checkout planner</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3" />
+            <circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="3" />
+            <path fill="#ed643b" d="M15 25 26 9 26 5 37 0 35 5 40 4 35 14 30 14Z" /></svg
+          >FinishWire
+        </div>
+        <button id="guide" data-en="How it works" data-zh="计算说明"></button>
+        <button id="lang" lang="zh-Hans">简中</button>
+        <button id="download" disabled>
+          <svg
+            width="17"
+            height="17"
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M10 1V12M5 8l5 5 5-5M2 13v5h16v-5" /></svg
+          ><span data-en="Save JSON" data-zh="保存 JSON"></span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1 data-en="Checkout planner" data-zh="飞镖收尾规划"></h1>
+        <span class="tag" data-en="Double out" data-zh="双倍区收尾"></span>
+      </div>
+      <div class="controls">
+        <label
+          ><span data-en="Score left" data-zh="剩余分数"></span
+          ><input type="number" id="score" min="2" max="170" required
+        /></label>
+        <label
+          ><span data-en="Darts left" data-zh="剩余镖数"></span
+          ><select id="darts">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+          </select></label
+        >
+        <label
+          ><span data-en="Drift" data-zh="偏移量"></span
+          ><select id="drift"></select
+        ></label>
+        <label class="profile"
+          ><span data-en="Throw pattern" data-zh="落点分布"></span
+          ><select id="profile"></select
+        ></label>
+        <button id="edit" data-en="Edit offsets" data-zh="编辑误差"></button>
+      </div>
+      <div id="message" role="alert"></div>
+      <section id="ready" hidden>
+        <div class="split">
+          <figure>
+            <div class="boardhead">
+              <h2 data-en="First dart" data-zh="第一镖"></h2>
+              <label
+                ><input type="checkbox" id="scatter" checked /><span
+                  data-en="Show throws"
+                  data-zh="显示落点"
+                ></span
+              ></label>
+            </div>
+            <svg viewBox="-211 -211 422 422" id="board" role="img"></svg>
+            <figcaption>
+              <span class="key target" data-en="Aim" data-zh="瞄点"></span
+              ><span
+                class="key dots"
+                data-en="On-board throws · no drift"
+                data-zh="无偏移时靶内落点"
+              ></span>
+            </figcaption>
+          </figure>
+          <div class="analysis">
+            <div class="rec" role="status">
+              <div>
+                <small id="aimtitle"></small>
+                <div id="aim"></div>
+                <div id="position"></div>
+              </div>
+              <div>
+                <small data-en="Worst case" data-zh="最差情形"></small>
+                <div id="worst"></div>
+                <div id="fraction"></div>
+              </div>
+            </div>
+            <div id="zero" hidden></div>
+            <h2 data-en="Compare strategies" data-zh="策略比较"></h2>
+            <div class="row mini">
+              <span data-en="Strategy" data-zh="策略"></span
+              ><span data-en="Aim" data-zh="瞄点"></span><span data-en="Worst" data-zh="最差"></span
+              ><span data-en="No drift" data-zh="无偏移"></span>
+            </div>
+            <button class="row" id="robust"></button><button class="row" id="nominal"></button
+            ><button class="row" id="centres"></button>
+            <p id="explain"></p>
+            <h2 data-en="Shift the first dart" data-zh="首镖偏移"></h2>
+            <div id="shifts"></div>
+            <p
+              data-en="Each bar fixes the first shift. Later shifts minimise your chance of finishing after every hit."
+              data-zh="每条柱固定首镖偏移，此后每镖都按当时最不利的偏移计算成功率。"
+            ></p>
+          </div>
+        </div>
+        <section class="follow trialPanel">
+          <h2 data-en="Worst case on other throws" data-zh="换一组落点后的最差表现"></h2>
+          <p id="trialNote"></p>
+          <div id="trial"></div>
+        </section>
+        <section class="follow">
+          <div class="boardhead">
+            <h2 data-en="Follow the throw" data-zh="追踪下一镖"></h2>
+            <button id="undo" data-en="← Undo" data-zh="← 返回上一步" disabled></button>
+          </div>
+          <p id="outcome"></p>
+          <div class="branch mini">
+            <span data-en="Hit" data-zh="命中"></span><span data-en="Throws" data-zh="次数"></span
+            ><span data-en="Left" data-zh="剩余"></span
+            ><span data-en="Next aim" data-zh="下一瞄点"></span
+            ><span data-en="Worst" data-zh="最差"></span>
+          </div>
+          <div id="branches"></div>
+        </section>
+      </section>
+    </main>
+    <footer
+      class="wrap"
+      data-en="Finite model only. Example throws are simulated. Your inputs stay in this browser and are included in saved reports."
+      data-zh="结果仅适用于有限模型。示例为模拟投掷。输入数据仅在当前浏览器处理，保存报告时包含输入数据。"
+    ></footer>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <h2 id="editTitle" data-en="Throw offsets" data-zh="投掷误差"></h2>
+      <p
+        data-en="Add 1–512 throws. Use one x,y pair per line in whole millimetres from your intended aim, positive right and up. Each value must be between −500 and 500. Repeat a pair to give it more weight."
+        data-zh="输入 1 至 512 镖，每行一对 x,y，表示相对瞄点的偏差，右、上为正。单位为毫米，整数范围 −500 至 500。重复同一行可以增加权重。"
+      ></p>
+      <label
+        ><span data-en="Offsets (mm)" data-zh="误差（毫米）"></span
+        ><textarea id="offsets" spellcheck="false" rows="8"></textarea>
+      </label>
+      <label
+        ><span data-en="Optional test offsets (mm)" data-zh="可选复核误差（毫米）"></span
+        ><textarea id="fresh" spellcheck="false" rows="4"></textarea>
+      </label>
+      <p
+        data-en="Use separate throws to check the fitted aims. Editing a preset starts a custom pattern without its simulated test set."
+        data-zh="用另一组落点复核选出的瞄点。编辑预设会新建自定义分布，不沿用原模拟复核组。"
+      ></p>
+      <div role="alert" id="error"></div>
+      <div class="actions">
+        <button data-close data-en="Cancel" data-zh="取消"></button
+        ><button id="apply" data-en="Use pattern" data-zh="应用"></button>
+      </div>
+    </dialog>
+    <dialog id="method" aria-labelledby="methodTitle">
+      <h2 id="methodTitle" data-en="How it works" data-zh="计算说明"></h2>
+      <p
+        data-en="Reach zero on a double or the inner bull (DB, 50) this visit. SB scores 25. S, D and T mean single, double and treble. M is a miss. Overshooting, leaving one or reaching zero without a double ends the visit in a bust."
+        data-zh="本轮内用双倍区或内牛眼（DB，50 分）归零。SB 为外牛眼，计 25 分。S、D、T 表示单倍、双倍、三倍，M 为脱靶。超过余分、只剩一分或未用双倍归零均为爆镖。"
+      ></p>
+      <p
+        data-en="Choose a score and the darts still in hand. Each trial draws an offset independently with replacement. Before each draw, an opponent in the model sees your aim and can shift it up, down, left or right by exactly the selected distance, or leave it alone. The worst case is the lowest finish probability they can force. No drift switches off all shifts."
+        data-zh="选择剩余分数和镖数。每镖独立、有放回地抽取一条误差。抽取前，模型中的对手可根据瞄点选择上下左右平移指定距离，或不平移。最差情形是对手能迫使你达到的最低收尾成功率。无偏移表示全程不平移。"
+      ></p>
+      <p
+        data-en="The planner checks a 4 mm grid inside the board and rounded target centres. The next aim adapts to the score after each hit. Percentages count successful throw sequences, including any unused throws after an early finish. The highlighted shift gives one worst first step."
+        data-zh="在靶内 4 毫米网格与取整的各区中心搜索瞄点，每次投掷后根据余分调整。百分比统计成功序列，提前结束时计入未用飞镖的所有可能性。高亮偏移是首镖最差情形之一。"
+      ></p>
+      <p
+        data-en="Results depend on this finite pattern and five possible shifts. They do not predict a real player’s performance. Small samples can favour a point by chance. The first two simulations use dispersion estimates from Tibshirani, Price and Taylor (2011)."
+        data-zh="结果取决于有限误差样本和五种偏移选择，无法预测真实选手的表现。小样本可能偶然偏向某一瞄点。前两组模拟采用 Tibshirani、Price 和 Taylor（2011）估计的离散参数。"
+      ></p>
+      <div class="actions"><button data-close data-en="Close" data-zh="关闭"></button></div>
+    </dialog>
+  </body>
+</html>

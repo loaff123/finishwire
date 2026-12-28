@@ -1,0 +1,223 @@
+{
+  "format": "finishwire-1",
+  "input": {
+    "score": 40,
+    "darts": 2,
+    "drift": 3,
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        -2,
+        1
+      ],
+      [
+        0,
+        -9
+      ],
+      [
+        1,
+        12
+      ]
+    ],
+    "validation": [
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        -1,
+        0
+      ]
+    ]
+  },
+  "den": 36,
+  "robust": {
+    "x": 79,
+    "y": 109,
+    "worst": 30,
+    "plain": 36,
+    "label": "S18",
+    "shifts": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": 3,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": -3,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": 0,
+        "dy": 3,
+        "count": 30
+      },
+      {
+        "dx": 0,
+        "dy": -3,
+        "count": 30
+      }
+    ],
+    "branches": [
+      {
+        "label": "S18",
+        "points": 18,
+        "n": 6,
+        "remaining": 22,
+        "status": "play",
+        "next": {
+          "x": -166,
+          "y": 0,
+          "worst": 5,
+          "plain": 6,
+          "label": "D11",
+          "den": 6
+        }
+      }
+    ]
+  },
+  "nominal": {
+    "x": 0,
+    "y": 57,
+    "plain": 36,
+    "worst": 24,
+    "label": "S20",
+    "shifts": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "count": 24
+      },
+      {
+        "dx": 3,
+        "dy": 0,
+        "count": 24
+      },
+      {
+        "dx": -3,
+        "dy": 0,
+        "count": 24
+      },
+      {
+        "dx": 0,
+        "dy": 3,
+        "count": 24
+      },
+      {
+        "dx": 0,
+        "dy": -3,
+        "count": 24
+      }
+    ],
+    "branches": [
+      {
+        "label": "S20",
+        "points": 20,
+        "n": 6,
+        "remaining": 20,
+        "status": "play",
+        "next": {
+          "x": 158,
+          "y": -51,
+          "plain": 6,
+          "worst": 4,
+          "label": "D10",
+          "den": 6
+        }
+      }
+    ]
+  },
+  "centres": {
+    "x": 79,
+    "y": 109,
+    "worst": 30,
+    "plain": 36,
+    "label": "S18",
+    "shifts": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": 3,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": -3,
+        "dy": 0,
+        "count": 30
+      },
+      {
+        "dx": 0,
+        "dy": 3,
+        "count": 30
+      },
+      {
+        "dx": 0,
+        "dy": -3,
+        "count": 30
+      }
+    ],
+    "branches": [
+      {
+        "label": "S18",
+        "points": 18,
+        "n": 6,
+        "remaining": 22,
+        "status": "play",
+        "next": {
+          "x": -166,
+          "y": 0,
+          "worst": 5,
+          "plain": 6,
+          "label": "D11",
+          "den": 6
+        }
+      }
+    ]
+  },
+  "validation": {
+    "den": 9,
+    "robust": {
+      "x": 79,
+      "y": 109,
+      "worst": 7,
+      "plain": 6
+    },
+    "nominal": {
+      "x": 0,
+      "y": 57,
+      "worst": 6,
+      "plain": 9
+    },
+    "centres": {
+      "x": 79,
+      "y": 109,
+      "worst": 6,
+      "plain": 6
+    }
+  }
+}
