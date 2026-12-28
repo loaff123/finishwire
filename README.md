@@ -1,5 +1,7 @@
 # FinishWire
 
+[Open the checkout planner · 在线使用](https://loaff123.github.io/finishwire/)
+
 62 left, three darts. Aim on the wire between 9 and 12 or at the centre of treble 7? On one simulated set of throws, the wire gives the best worst-case finish rate. On the next set, the centre wins. FinishWire lets you follow the miss, see the new target and test the entire strategy on throws held back from fitting.
 
 ## Try a visit
